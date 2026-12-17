@@ -1,0 +1,41 @@
+---
+interface Props {
+  command: string;
+  label: string;
+  lang?: "en" | "ru";
+}
+
+const { command, label, lang = "en" } = Astro.props;
+const labels = lang === "ru"
+  ? { copy: "Копировать", copied: "Скопировано", fallback: "Выделите текст" }
+  : { copy: "Copy", copied: "Copied", fallback: "Select text" };
+---
+
+<div class="code-panel" data-install-command>
+  <div class="code-toolbar">
+    <div class="code-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <span>{label}</span>
+    <button type="button" class="copy-button" data-copy-command data-copied={labels.copied} data-fallback={labels.fallback} aria-live="polite">{labels.copy}</button>
+  </div>
+  <pre><code>{command}</code></pre>
+</div>
+
+<script>
+  for (const panel of document.querySelectorAll("[data-install-command]")) {
+    const button = panel.querySelector<HTMLButtonElement>("[data-copy-command]");
+    const code = panel.querySelector("pre code");
+    if (!button || !code) continue;
+    const label = button.textContent;
+    let reset: number | undefined;
+    button.addEventListener("click", async () => {
+      window.clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? "");
+        button.textContent = button.dataset.copied ?? "";
+      } catch {
+        button.textContent = button.dataset.fallback ?? "";
+      }
+      reset = window.setTimeout(() => { button.textContent = label; }, 1500);
+    });
+  }
+</script>

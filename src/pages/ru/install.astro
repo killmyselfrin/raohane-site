@@ -2,36 +2,37 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
+import InstallCommand from "../../components/InstallCommand.astro";
+import { installCommand, updateCommand } from "../../data/install-commands";
 import "../../styles/content.css";
 
-const command = "git clone https://github.com/killmyselfrin/raohane-dots.git\ncd raohane-dots\n./install-raohane.sh";
 ---
 
-<BaseLayout lang="ru" title="Установка Raohane 1.2.1" description="Установка стабильной contextual-shell версии Raohane 1.2.1 на Arch Linux, CachyOS и EndeavourOS.">
+<BaseLayout lang="ru" title="Установка Valora" description="Установка Valora из актуальной ветки разработки на Arch Linux, CachyOS и EndeavourOS.">
   <div class="page-shell">
     <SiteHeader active="install" lang="ru" />
     <main id="main-content" class="content-main shell-width">
       <section class="page-intro">
-        <span class="page-badge">1.2.1 stable · Arch-first</span>
+        <span class="page-badge">Актуальная ветка разработки · Arch Linux</span>
         <h1>Установка без<br/><em>ручной сборки shell.</em></h1>
-        <p>Guided installer проверяет систему, показывает отсутствующие зависимости, разворачивает runtime и при необходимости настраивает SDDM и user service.</p>
+        <p>Мастер установки проверяет систему и показывает, каких зависимостей не хватает. При необходимости он настроит SDDM и пользовательскую службу.</p>
       </section>
 
       <section class="section-block">
         <header><span class="section-kicker">Быстрый старт</span><h2>Три команды.</h2></header>
-        <div class="code-panel"><pre><code>{command}</code></pre></div>
+        <InstallCommand command={installCommand} label="терминал" lang="ru" />
       </section>
 
       <section class="content-grid">
-        <article class="content-card"><span class="card-icon">01</span><h2>Проверка системы</h2><p>Installer рассчитан на Arch-family дистрибутивы: Arch Linux, CachyOS и EndeavourOS. Он не запускается от root.</p></article>
-        <article class="content-card"><span class="card-icon">02</span><h2>Зависимости</h2><p>Обязательные runtime packages проверяются отдельно от feature packages. Можно заранее посмотреть полный список на странице Packages.</p></article>
-        <article class="content-card"><span class="card-icon">03</span><h2>Runtime</h2><p>Живая Quickshell-конфигурация устанавливается в <code>~/.config/quickshell/raohane</code> и запускается через user service.</p></article>
-        <article class="content-card"><span class="card-icon">04</span><h2>Обновление</h2><p>Raohane включает updater в Settings → About; для recovery можно обновить checkout, повторно запустить installer и выполнить <code>raohane restart</code>.</p></article>
+        <article class="content-card"><span class="card-icon">01</span><h2>Проверка системы</h2><p>Установщик рассчитан на дистрибутивы семейства Arch: Arch Linux, CachyOS и EndeavourOS. Он не запускается от root.</p></article>
+        <article class="content-card"><span class="card-icon">02</span><h2>Зависимости</h2><p>Обязательные и дополнительные пакеты проверяются отдельно. Полный список можно посмотреть на странице пакетов.</p></article>
+        <article class="content-card"><span class="card-icon">03</span><h2>Runtime</h2><p>Живая Quickshell-конфигурация устанавливается в <code>~/.config/quickshell/valora</code> и запускается через пользовательскую службу.</p></article>
+        <article class="content-card"><span class="card-icon">04</span><h2>Обновление</h2><p>Одного <code>git pull</code> недостаточно: установленную конфигурацию заменяет установщик. Если изменились обязательные зависимости, запусти мастер установки.</p></article>
       </section>
 
       <section class="section-block">
-        <header><span class="section-kicker">Обновление checkout</span><h2>Если Raohane уже установлена.</h2></header>
-        <div class="code-panel"><pre><code>{`cd ~/raohane-dots\ngit pull --ff-only\n./install-raohane.sh --no-deps --no-login-theme\nraohane restart`}</code></pre></div>
+        <header><span class="section-kicker">Обновление checkout</span><h2>Если Valora уже установлена.</h2></header>
+        <InstallCommand command={updateCommand} label="из каталога Valora" lang="ru" />
       </section>
     </main>
     <SiteFooter lang="ru" />
